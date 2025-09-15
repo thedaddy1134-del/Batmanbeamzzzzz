@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BATMAN</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Impact', sans-serif;
+      color: #ff1a1a;
+    }
+
+    /* Title */
+    h1 {
+      margin: 40px 0;
+      font-size: 4rem;
+      color: #ff1a1a;
+      text-shadow: 0 0 20px #ff1a1a, 0 0 40px #ff4d4d, 0 0 80px #ff0000;
+      animation: glowPulse 2s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 1; text-shadow: 0 0 20px #ff1a1a, 0 0 60px #ff4d4d; }
+      50% { opacity: 0.8; text-shadow: 0 0 40px #ff0000, 0 0 100px #ff1a1a; }
+      100% { opacity: 1; text-shadow: 0 0 30px #ff4d4d, 0 0 120px #ff0000; }
+    }
+
+    /* Button container (vertical stack) */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 30px;
+      z-index: 2;
+    }
+
+    /* Neon buttons */
+    .btn {
+      position: relative;
+      padding: 18px 60px;
+      font-size: 1.5rem;
+      color: #fff;
+      border: 2px solid #ff1a1a;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-decoration: none;
+      overflow: hidden;
+      transition: 0.3s;
+      background: transparent;
+      box-shadow: 0 0 15px #ff1a1a;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #ff1a1a;
+      box-shadow: 0 0 40px #ff1a1a, 0 0 80px #ff0000;
+      transform: scale(1.08);
+    }
+
+    /* Glowing light sweep */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255,255,255,0.1);
+      transform: rotate(45deg);
+      animation: sweep 3s infinite linear;
+    }
+
+    @keyframes sweep {
+      from { transform: translateX(-100%) rotate(45deg); }
+      to { transform: translateX(100%) rotate(45deg); }
+    }
+
+    /* Animated beams background */
+    .beam {
+      position: absolute;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(255,0,0,0.6), transparent);
+      animation: moveBeams 4s linear infinite;
+    }
+
+    @keyframes moveBeams {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff1a1a;
+      opacity: 0.8;
+      animation: floatParticles 6s infinite linear;
+    }
+
+    @keyframes floatParticles {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>BATMAN</h1>
+
+  <div class="buttons">
+    <a href="https://app.beamers.si/__challenge?url=%2Fu%2FBatman" target="_blank" class="btn">SITE 1</a>
+    <a href="https://www.logged.tg/tools/refresher" target="_blank" class="btn">SITE 2</a>
+    <a href="https://is.gd/dSiGgd" target="_blank" class="btn">Cookie Refresher</a>
+  </div>
+
+  <script>
+    // Add red beams
+    for (let i = 0; i < 20; i++) {
+      const beam = document.createElement('div');
+      beam.classList.add('beam');
+      beam.style.left = `${Math.random() * 100}vw`;
+      beam.style.animationDuration = `${2 + Math.random() * 3}s`;
+      document.body.appendChild(beam);
+    }
+
+    // Add glowing particles
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = `${Math.random() * 100}vw`;
+      p.style.animationDuration = `${4 + Math.random() * 6}s`;
+      p.style.animationDelay = `${Math.random() * 5}s`;
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
